@@ -1,2 +1,2 @@
-# seus-ptgi-water-reflection-fix
-how to fix the water reflection issues in seus ptgi hrr test 2.1
+so first thing you need to do is actually find the shader folder in your minecraft's directory (likely .minecraft) and find the folder shaderpacks. if this is already hard for you, please click off this page its really not for you. then find the shader and export it so its a normal folder and not a .zip or any other format. then go into the shaders folder inside of the shaderpack and find the file called gbuffers_water.fsh and open it in notepad, then find this line: gbuffer.smoothness = 1.0; (should be line 461) and replace it with this (the entire line only obviously): float fresnel = pow(1.0 - saturate(dot(normalize(waterNormal), viewDir)), 3.0);
+gbuffer.smoothness = mix(0.35, 0.75, fresnel); . after that, your water MIGHT look worse (i havent tested it too much) but it will finally not shine like my dog's balls. enjoy if you could actually do it
